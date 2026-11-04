@@ -113,7 +113,13 @@ a.reel .t{margin-top:auto;margin-bottom:8px}
 .gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:transform .3s}
 .gallery figure:hover{transform:translateY(-4px)}
 .gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.gallery figcaption{padding:10px 12px;font-size:.8rem;color:var(--muted)}
+.gallery figcaption{padding:10px 12px;font-size:.8rem;color:var(--muted);display:grid;gap:2px}
+.gallery figcaption b{color:var(--fg);font-weight:700;font-size:.74rem;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.gallery figure.out{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.filters button{font:700 .95rem var(--f-body);padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#C9D3CE;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--green-hi);color:var(--fg)}
+.filters button[aria-pressed="true"]{background:var(--green-hi);color:var(--green-ink);border-color:var(--green-hi);box-shadow:0 0 0 2px var(--bg),0 0 0 4px color-mix(in srgb,var(--green-hi) 55%,transparent)}
 @media (max-width:760px){.gallery{grid-template-columns:1fr 1fr}}
 .sample-h{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
 .certs{display:flex;flex-wrap:wrap;gap:8px}
@@ -426,13 +432,31 @@ footer.site small{color:var(--dim)}
   <p class="strip-note"><a href="https://youtube.com/playlist?list=PLBKeu38wDalU" target="_blank" rel="noopener">Watch the full video playlist ↗</a></p>
   <div class="wrap">
     <p class="sample-h">Design work · graphics for client campaigns</p>
-    <div class="gallery">
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-no-dig-no-mess.webp" alt="Palmetto Pipe Lining: No Dig. No Mess. graphic with a technician running a sewer camera" loading="lazy"><figcaption>Palmetto Pipe Lining</figcaption></figure>
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-clocks-fell-back.webp" alt="Palmetto Plumbing & Drain: Fall water heater check promotion" loading="lazy"><figcaption>Palmetto Plumbing &amp; Drain</figcaption></figure>
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-sewer-problem-solved.webp" alt="Palmetto Pipe Lining: Customer review post: sewer problem solved with no digging" loading="lazy"><figcaption>Palmetto Pipe Lining</figcaption></figure>
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-fix-whole-story.webp" alt="Palmetto Plumbing & Drain: Thankful Thursday project proof with a customer review" loading="lazy"><figcaption>Palmetto Plumbing &amp; Drain</figcaption></figure>
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-great-repairs-by-hand.webp" alt="Palmetto Pipe Lining: How a CIPP liner is prepped by hand" loading="lazy"><figcaption>Palmetto Pipe Lining</figcaption></figure>
-      <figure><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-flush-and-check.webp" alt="Palmetto Plumbing & Drain: Water heater flush and check graphic" loading="lazy"><figcaption>Palmetto Plumbing &amp; Drain</figcaption></figure>
+    <div class="filters" role="group" aria-label="Filter design work by brand">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="ppl" aria-pressed="false">Palmetto Pipe Lining</button>
+      <button type="button" data-f="ppdc" aria-pressed="false">Palmetto Plumbing &amp; Drain</button>
+      <button type="button" data-f="reig" aria-pressed="false">Dallas REIG</button>
+      <button type="button" data-f="vir" aria-pressed="false">Virlanie Foundation</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure data-b="ppl"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-no-dig-no-mess.webp" alt="Palmetto Pipe Lining: No Dig. No Mess. graphic with a technician running a sewer camera" loading="lazy"><figcaption><b>Palmetto Pipe Lining</b>No Dig. No Mess. graphic with a technician running a sewer camera</figcaption></figure>
+      <figure data-b="ppl"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-sewer-problem-solved.webp" alt="Palmetto Pipe Lining: Customer review post: sewer problem solved with no digging" loading="lazy"><figcaption><b>Palmetto Pipe Lining</b>Customer review post: sewer problem solved with no digging</figcaption></figure>
+      <figure data-b="ppl"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-great-repairs-by-hand.webp" alt="Palmetto Pipe Lining: How a CIPP liner is prepped by hand" loading="lazy"><figcaption><b>Palmetto Pipe Lining</b>How a CIPP liner is prepped by hand</figcaption></figure>
+      <figure data-b="ppl"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-built-before-1980.webp" alt="Palmetto Pipe Lining: Post about older Charleston homes built before 1980" loading="lazy"><figcaption><b>Palmetto Pipe Lining</b>Post about older Charleston homes built before 1980</figcaption></figure>
+      <figure data-b="ppl"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppl-trivia-lining-smaller.webp" alt="Palmetto Pipe Lining: Tuesday Trivia: true or false about pipe lining" loading="lazy"><figcaption><b>Palmetto Pipe Lining</b>Tuesday Trivia: true or false about pipe lining</figcaption></figure>
+      <figure data-b="ppdc"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-clocks-fell-back.webp" alt="Palmetto Plumbing &amp; Drain: Fall water heater check promotion" loading="lazy"><figcaption><b>Palmetto Plumbing &amp; Drain</b>Fall water heater check promotion</figcaption></figure>
+      <figure data-b="ppdc"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-fix-whole-story.webp" alt="Palmetto Plumbing &amp; Drain: Thankful Thursday project proof with a customer review" loading="lazy"><figcaption><b>Palmetto Plumbing &amp; Drain</b>Thankful Thursday project proof with a customer review</figcaption></figure>
+      <figure data-b="ppdc"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-flush-and-check.webp" alt="Palmetto Plumbing &amp; Drain: Water heater flush and check graphic" loading="lazy"><figcaption><b>Palmetto Plumbing &amp; Drain</b>Water heater flush and check graphic</figcaption></figure>
+      <figure data-b="ppdc"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-flushable-false.webp" alt="Palmetto Plumbing &amp; Drain: Tuesday Trivia answer about flushable wipes" loading="lazy"><figcaption><b>Palmetto Plumbing &amp; Drain</b>Tuesday Trivia answer about flushable wipes</figcaption></figure>
+      <figure data-b="ppdc"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/images/work/ppdc-community-discount.webp" alt="Palmetto Plumbing &amp; Drain: Community heroes discount for teachers and first responders" loading="lazy"><figcaption><b>Palmetto Plumbing &amp; Drain</b>Community heroes discount for teachers and first responders</figcaption></figure>
+      <figure data-b="reig"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/00a37ab0-7d55-44ba-baaf-9a3f6c95cc3b/reig-first-home-tips.jpg" alt="Dallas REIG: Three tips before buying your first home" loading="lazy"><figcaption><b>Dallas REIG</b>Three tips before buying your first home</figcaption></figure>
+      <figure data-b="reig"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/5cd0a348-b0f1-4192-9f1b-7749bd514741/reig-land-lots.jpg" alt="Dallas REIG: Event graphic about land lots" loading="lazy"><figcaption><b>Dallas REIG</b>Event graphic about land lots</figcaption></figure>
+      <figure data-b="reig"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/c35ee3b5-87cc-4367-b071-09fdf80804e8/reig-new-construction.jpg" alt="Dallas REIG: Learning to build new construction houses" loading="lazy"><figcaption><b>Dallas REIG</b>Learning to build new construction houses</figcaption></figure>
+      <figure data-b="reig"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/b29b8b7c-4cee-4f6d-ae77-5de4082b67f5/reig-mindset-monday.jpg" alt="Dallas REIG: Mindset Monday quote graphic" loading="lazy"><figcaption><b>Dallas REIG</b>Mindset Monday quote graphic</figcaption></figure>
+      <figure data-b="vir"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/d7c2eb40-1711-4919-b222-050afce985eb/virlanie-christmas.jpg" alt="Virlanie Foundation: Christmas campaign post" loading="lazy"><figcaption><b>Virlanie Foundation</b>Christmas campaign post</figcaption></figure>
+      <figure data-b="vir"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/cdfe9bb5-7a35-47c1-a158-4324a3332085/virlanie-rise-up.jpg" alt="Virlanie Foundation: Advocacy post: Rise up, raise hope" loading="lazy"><figcaption><b>Virlanie Foundation</b>Advocacy post: Rise up, raise hope</figcaption></figure>
+      <figure data-b="vir"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/58c97d98-8d25-4469-82df-e750bd02e053/virlanie-sped-day.jpg" alt="Virlanie Foundation: SPED day announcement" loading="lazy"><figcaption><b>Virlanie Foundation</b>SPED day announcement</figcaption></figure>
     </div>
   </div>
 
@@ -677,6 +701,10 @@ footer.site small{color:var(--dim)}
     var body='Name: '+g('nm')+'\nEmail: '+g('ml')+'\nBusiness: '+g('biz')+'\nInterested in: '+g('int')+'\n\n'+g('msg');
     location.href='mailto:cabuenasjlpgz@gmail.com?subject='+encodeURIComponent('Project inquiry'+(g('biz')?' from '+g('biz'):''))+'&body='+encodeURIComponent(body);
     document.getElementById('sent').hidden=false;});
+  var fb=[].slice.call(document.querySelectorAll('.filters button')),figs=[].slice.call(document.querySelectorAll('#gallery figure'));
+  fb.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-f');
+    fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    figs.forEach(function(f){f.classList.toggle('out',k!=='all'&&f.getAttribute('data-b')!==k)})})});
   var v=document.getElementById('intro'),sb=document.getElementById('snd');
   if(v){v.addEventListener('error',function(){v.parentNode.classList.add('off')});var src=v.querySelector('source');setTimeout(function(){if(v.readyState===0&&v.networkState===3)v.parentNode.classList.add('off')},4000)}
   if(v&&sb){sb.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)v.play();sb.textContent=v.muted?'Sound on':'Sound off';sb.setAttribute('aria-pressed',String(!v.muted))});
