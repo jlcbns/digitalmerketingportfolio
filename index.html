@@ -329,6 +329,51 @@ footer.site{padding-block:56px 64px;display:grid;gap:26px;justify-items:center;t
 .big{font-family:var(--f-display);font-weight:900;font-size:clamp(3rem,15vw,11rem);line-height:.85;letter-spacing:-.04em;color:var(--panel-2);-webkit-text-stroke:1px var(--line);user-select:none}
 footer.site small{color:var(--dim)}
 
+
+/* CLOSER layout: tighter rhythm */
+section{padding-block:72px}
+.head{margin-bottom:32px}
+.stats{padding-block:56px 28px}
+.why-wrap{margin-top:56px}
+.why{gap:32px}
+.read{font-size:clamp(1.15rem,2.6vw,1.6rem);max-width:40ch}
+.reasons{padding:clamp(24px,4vw,44px)}
+.reasons ul{grid-template-columns:repeat(3,1fr);gap:20px 28px}
+@media (max-width:900px){.reasons ul{grid-template-columns:1fr 1fr}}
+.gallery{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.gallery figcaption{padding:8px 10px;font-size:.74rem}}
+.gallery.clip figure.extra{display:none}
+.more-wrap{display:flex;justify-content:center;margin-top:20px}
+.more-wrap[hidden]{display:none}
+/* tabs */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:700 .95rem var(--f-body);padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#C9D3CE;cursor:pointer}
+.tabs button:hover{border-color:var(--green-hi);color:var(--fg)}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.js-tabs .tabpanel[data-off]{display:none}
+.tabpanel > .head{margin-bottom:24px}
+.tabpanel > .head .pill{display:none}
+.tabpanel h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+.tabpanel + .tabpanel{margin-top:0}
+.tabpanel .trio{margin-top:40px}
+@media (max-width:640px){
+  section{padding-block:52px}
+  .tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;padding:10px 16px;font-size:.88rem}
+  /* swipe rows instead of tall stacks */
+  .probs,.steps,.projects,.quotes,.reasons ul,.ways,.fit{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+    margin-inline:-16px;padding:2px 16px 12px;scrollbar-width:none}
+  .probs::-webkit-scrollbar,.steps::-webkit-scrollbar,.projects::-webkit-scrollbar,.quotes::-webkit-scrollbar,.reasons ul::-webkit-scrollbar,.ways::-webkit-scrollbar,.fit::-webkit-scrollbar{display:none}
+  .probs>*,.steps>*,.projects>*,.quotes>*,.ways>*,.fit>*{flex:0 0 84%;scroll-snap-align:start}
+  .reasons ul{margin-inline:0;padding-inline:0}
+  .reasons ul>li{flex:0 0 78%;scroll-snap-align:start;background:rgba(0,0,0,.18);border-radius:14px;padding:14px}
+  .swipe-hint{display:block}
+  .stats{gap:22px;padding-block:44px 20px}
+}
+@media (max-width:620px){.stats{grid-template-columns:repeat(3,1fr);gap:10px}.stats b{font-size:clamp(1.6rem,8vw,2.2rem)}.stats span{font-size:.74rem;line-height:1.35;display:block;margin-top:6px}}
+.swipe-hint{display:none;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:-14px 0 14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 
@@ -336,10 +381,10 @@ footer.site small{color:var(--dim)}
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="#top">JL CABUENAS</a>
     <ul>
-      <li><a href="#work">Case Study</a></li>
+      <li><a href="#work">Results</a></li>
       <li><a href="#samples">Samples</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#packages">Packages</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
     <a class="btn" href="#contact">Let's talk <span class="ar">↗</span></a>
   </nav>
@@ -380,10 +425,22 @@ footer.site small{color:var(--dim)}
     </div>
   </div>
 
-  <section class="wrap">
+  <section class="wrap" id="problem">
+    <div class="head">
+      <span class="pill">The problem</span>
+      <h2>You're posting.<br>The calls aren't following.</h2>
+      <p class="lede">Most owners have already tried something: a nephew with a phone, a cheap template service, or posting at 11pm after a full day of jobs. The calendar still has gaps. That is a strategy problem, and it has a fix.</p>
+    </div>
+    <p class="swipe-hint">Swipe →</p>
+    <div class="probs">
+      <div class="prob"><h3>No plan behind the posts</h3><p>Random posts don't bring calls. Content needs to answer what homeowners ask before they book.</p></div>
+      <div class="prob"><h3>Same-looking creatives</h3><p>Stock photos and template graphics blend into every other contractor's feed. Real job footage stands out.</p></div>
+      <div class="prob"><h3>Nobody explains the service</h3><p>Homeowners don't buy what they don't understand. Pipe lining, hydro jetting and water heaters need simple explainers.</p></div>
+      <div class="prob"><h3>No time to do it yourself</h3><p>You run crews and answer phones. Content needs one person who owns it from idea to report.</p></div>
+    </div>
+    <div class="why-wrap">
     <div class="why">
-      <span class="pill">Why content</span>
-      <h2>Why content <span class="g">brings in the calls.</span></h2>
+            <h2>Why content <span class="g">brings in the calls.</span></h2>
       <p class="read" id="read">Your next customer isn't searching for a plumber yet. <span class="mk">●</span> Tonight they're scrolling, and the pipe under their slab is getting older. <span class="mk">●</span> When it finally backs up, they call the company they already know. Content is how you become that company before the emergency happens.</p>
       <div class="reasons">
         <h3>Why it works better than waiting for search.</h3>
@@ -397,21 +454,59 @@ footer.site small{color:var(--dim)}
         </ul>
       </div>
     </div>
+    </div>
   </section>
 
-  <section class="wrap" style="padding-top:20px">
+  <section class="wrap" id="work" style="padding-top:20px">
     <div class="head">
-      <span class="pill">The problem</span>
-      <h2>You're posting.<br>The calls aren't following.</h2>
-      <p class="lede">Most owners have already tried something: a nephew with a phone, a cheap template service, or posting at 11pm after a full day of jobs. The calendar still has gaps. That is a strategy problem, and it has a fix.</p>
+      <span class="pill">Results</span>
+      <h2>Featured projects.</h2>
+      <p class="lede">A pipe lining company whose Facebook engagement more than quadrupled in a month. A plumbing brand that got 164 website contacts from Meta Ads at about $4.89 each. Plus real estate and nonprofit work that built the foundation.</p>
     </div>
-    <div class="probs">
-      <div class="prob"><h3>No plan behind the posts</h3><p>Random posts don't bring calls. Content needs to answer what homeowners ask before they book.</p></div>
-      <div class="prob"><h3>Same-looking creatives</h3><p>Stock photos and template graphics blend into every other contractor's feed. Real job footage stands out.</p></div>
-      <div class="prob"><h3>Nobody explains the service</h3><p>Homeowners don't buy what they don't understand. Pipe lining, hydro jetting and water heaters need simple explainers.</p></div>
-      <div class="prob"><h3>No time to do it yourself</h3><p>You run crews and answer phones. Content needs one person who owns it from idea to report.</p></div>
+    <p class="swipe-hint">Swipe →</p>
+    <div class="projects">
+      <article class="proj">
+        <div class="cover c-ppl"><div class="chips"><span>Organic social</span><span>Reels</span></div><b>Palmetto Pipe Lining</b></div>
+        <div class="body">
+          <div class="metrics">
+            <div><b>+352%</b><small>Facebook content interactions</small></div>
+            <div><b>+370%</b><small>Video 3-second views</small></div>
+            <div><b>+74%</b><small>Instagram interactions</small></div>
+          </div>
+          <p>Weekly explainers, trivia and job-site Reels for a trenchless pipe repair company in Charleston, SC.</p>
+          <span class="when">28 days vs prior period · Aug 2026</span>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="cover c-ppd"><div class="chips"><span>Meta Ads</span><span>Landing page</span></div><b>Palmetto Plumbing &amp; Drain</b></div>
+        <div class="body">
+          <div class="metrics">
+            <div><b>164</b><small>Website contacts from Meta Ads</small></div>
+            <div><b>~$4.89</b><small>Cost per website contact</small></div>
+            <div><b>1,305</b><small>Hiring page visits</small></div>
+          </div>
+          <p>Social content, Facebook community group engagement, Google Business Profile updates and Meta Ads aimed at the services the team wanted to book. A water heater test with a custom landing page turned $27.77 of spend into 9 booking sessions, each checked against the call log.</p>
+          <span class="when">Meta Ads, service and hiring campaigns · 2026</span>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="cover c-reig"><div class="chips"><span>Video</span><span>Event promos</span></div><b>Dallas REIG</b></div>
+        <div class="body">
+          <div class="metrics">
+            <div><b>3</b><small>Recurring weekly series</small></div>
+            <div><b>2</b><small>Video formats: testimonials, flips</small></div>
+            <div><b>7</b><small>Months of steady content</small></div>
+          </div>
+          <p>Testimonial, investor-feedback and fix-and-flip videos, plus event and workshop promos for a Dallas real estate investment group.</p>
+          <span class="when">Mar to Sep 2025</span>
+        </div>
+      </article>
     </div>
-    <div class="center-cta"><a class="btn" href="#contact">Get started <span class="ar">↗</span></a></div>
+    <div class="quotes">
+      <blockquote><p>"His creativity, reliability, and attention to detail made a real difference for our business."</p><footer><b>Joe Boston</b> · CEO / Owner, Dallas REIG</footer></blockquote>
+      <blockquote><p>"JL [is] on it and [is] helping grow my business expediently."</p><footer><b>Colby Nicholson</b> · Owner, Palmetto Pipe Lining &amp; Palmetto Plumbing &amp; Drain · Google review</footer></blockquote>
+      <blockquote><p>"I have had a much better experience this time around. JL is very communicative, organized, and doing an amazing job!"</p><footer><b>Melissa Nicholson</b> · Co-owner, Palmetto Plumbing &amp; Drain</footer></blockquote>
+    </div>
   </section>
 
   <section class="wrap" id="samples" style="padding-top:20px">
@@ -458,9 +553,22 @@ footer.site small{color:var(--dim)}
       <figure data-b="vir"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/cdfe9bb5-7a35-47c1-a158-4324a3332085/virlanie-rise-up.jpg" alt="Virlanie Foundation: Advocacy post: Rise up, raise hope" loading="lazy"><figcaption><b>Virlanie Foundation</b>Advocacy post: Rise up, raise hope</figcaption></figure>
       <figure data-b="vir"><img onerror="this.closest('figure').hidden=true" src="https://jldigitalmarketingbuddy.lovable.app/__l5e/assets-v1/58c97d98-8d25-4469-82df-e750bd02e053/virlanie-sped-day.jpg" alt="Virlanie Foundation: SPED day announcement" loading="lazy"><figcaption><b>Virlanie Foundation</b>SPED day announcement</figcaption></figure>
     </div>
+    <div class="more-wrap"><button type="button" class="btn ghost" id="more">Show all 17 graphics</button></div>
   </div>
 
-  <section class="wrap" id="services">
+  <section class="wrap" id="how">
+    <div class="head center">
+      <span class="pill">How it works</span>
+      <h2>What working together looks like.</h2>
+      <p class="lede">What I do, how we can partner, the process, and who it fits best. Pick a tab.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="How it works">
+      <button type="button" role="tab" id="t-services" aria-controls="services" aria-selected="true">What I do</button>
+      <button type="button" role="tab" id="t-packages" aria-controls="packages" aria-selected="false">Ways to partner</button>
+      <button type="button" role="tab" id="t-process" aria-controls="process" aria-selected="false">Process</button>
+      <button type="button" role="tab" id="t-fit" aria-controls="fit" aria-selected="false">Is it a fit?</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="services" aria-labelledby="t-services">
     <div class="panel">
       <div class="panel-top">
         <span class="pill" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">What I do</span>
@@ -474,9 +582,8 @@ footer.site small{color:var(--dim)}
         <div><span class="ic">▥</span><h3><em>C /</em> Measure</h3><p>I match Meta leads against your call log and booking tool, so the report shows real customers, not just clicks and likes.</p></div>
       </div>
     </div>
-  </section>
-
-  <section class="wrap" id="packages" style="padding-top:20px">
+    </div>
+    <div class="tabpanel" role="tabpanel" id="packages" aria-labelledby="t-packages" data-off>
     <div class="head center">
       <span class="pill">How we work</span>
       <h2>Two ways to partner.</h2>
@@ -513,23 +620,22 @@ footer.site small{color:var(--dim)}
       </div>
     </div>
     <p class="fine">Ongoing roles are hourly or monthly. For project packages and rates, see my listing on <a href="https://www.upwork.com/services/product/marketing-a-done-for-you-social-media-content-system-for-your-business-monthly-2091899664501667085" target="_blank" rel="noopener">Upwork ↗</a> with Upwork Payment Protection.</p>
-  </section>
-
-  <section class="wrap" id="process" style="padding-top:20px">
+    </div>
+    <div class="tabpanel" role="tabpanel" id="process" aria-labelledby="t-process" data-off>
     <div class="head center">
       <span class="pill">My process</span>
       <h2>How a campaign comes together.</h2>
       <p class="lede">I look at what you already have, what's missing, and what your competitors in the area are doing. Then we close the gap one step at a time.</p>
     </div>
+    <p class="swipe-hint">Swipe →</p>
     <div class="steps">
       <div class="step"><span class="n">1</span><h3>Discover</h3><p>Your services, service area, best jobs, and what a qualified lead looks like.</p></div>
       <div class="step"><span class="n">2</span><h3>Find your voice</h3><p>Your offer, your tone, your story. It has to sound like your company.</p></div>
       <div class="step"><span class="n">3</span><h3>Produce with purpose</h3><p>Every post and ad has a job: explain, prove, or get the call.</p></div>
       <div class="step"><span class="n">4</span><h3>Track everything</h3><p>Leads matched to real calls and bookings, so we know what to make next.</p></div>
     </div>
-  </section>
-
-  <section class="wrap" style="padding-top:20px">
+    </div>
+    <div class="tabpanel" role="tabpanel" id="fit" aria-labelledby="t-fit" data-off>
     <div class="head center">
       <span class="pill">Is it right for you?</span>
       <h2>Who I work best with.</h2>
@@ -539,56 +645,6 @@ footer.site small{color:var(--dim)}
       <div class="yes"><span class="k">You're a good fit if</span><p>You want calls and bookings, not just pretty posts.</p><p>You want to see what every ad dollar did.</p><p>You can share job photos, videos and reviews.</p></div>
       <div class="no"><span class="k">Not the right fit if</span><p>Price is the only thing that matters.</p><p>You want posting with no plan behind it.</p><p>You need Google PPC as the main channel.</p></div>
     </div>
-  </section>
-
-  <section class="wrap" id="work" style="padding-top:20px">
-    <div class="head">
-      <span class="pill">Our work</span>
-      <h2>Featured projects.</h2>
-      <p class="lede">A pipe lining company whose Facebook engagement more than quadrupled in a month. A plumbing brand that got 164 website contacts from Meta Ads at about $4.89 each. Plus real estate and nonprofit work that built the foundation.</p>
-    </div>
-    <div class="projects">
-      <article class="proj">
-        <div class="cover c-ppl"><div class="chips"><span>Organic social</span><span>Reels</span></div><b>Palmetto Pipe Lining</b></div>
-        <div class="body">
-          <div class="metrics">
-            <div><b>+352%</b><small>Facebook content interactions</small></div>
-            <div><b>+370%</b><small>Video 3-second views</small></div>
-            <div><b>+74%</b><small>Instagram interactions</small></div>
-          </div>
-          <p>Weekly explainers, trivia and job-site Reels for a trenchless pipe repair company in Charleston, SC.</p>
-          <span class="when">28 days vs prior period · Aug 2026</span>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="cover c-ppd"><div class="chips"><span>Meta Ads</span><span>Landing page</span></div><b>Palmetto Plumbing &amp; Drain</b></div>
-        <div class="body">
-          <div class="metrics">
-            <div><b>164</b><small>Website contacts from Meta Ads</small></div>
-            <div><b>~$4.89</b><small>Cost per website contact</small></div>
-            <div><b>1,305</b><small>Hiring page visits</small></div>
-          </div>
-          <p>Social content, Facebook community group engagement, Google Business Profile updates and Meta Ads aimed at the services the team wanted to book. A water heater test with a custom landing page turned $27.77 of spend into 9 booking sessions, each checked against the call log.</p>
-          <span class="when">Meta Ads, service and hiring campaigns · 2026</span>
-        </div>
-      </article>
-      <article class="proj">
-        <div class="cover c-reig"><div class="chips"><span>Video</span><span>Event promos</span></div><b>Dallas REIG</b></div>
-        <div class="body">
-          <div class="metrics">
-            <div><b>3</b><small>Recurring weekly series</small></div>
-            <div><b>2</b><small>Video formats: testimonials, flips</small></div>
-            <div><b>7</b><small>Months of steady content</small></div>
-          </div>
-          <p>Testimonial, investor-feedback and fix-and-flip videos, plus event and workshop promos for a Dallas real estate investment group.</p>
-          <span class="when">Mar to Sep 2025</span>
-        </div>
-      </article>
-    </div>
-    <div class="quotes">
-      <blockquote><p>"His creativity, reliability, and attention to detail made a real difference for our business."</p><footer><b>Joe Boston</b> · CEO / Owner, Dallas REIG</footer></blockquote>
-      <blockquote><p>"JL [is] on it and [is] helping grow my business expediently."</p><footer><b>Colby Nicholson</b> · Owner, Palmetto Pipe Lining &amp; Palmetto Plumbing &amp; Drain · Google review</footer></blockquote>
-      <blockquote><p>"I have had a much better experience this time around. JL is very communicative, organized, and doing an amazing job!"</p><footer><b>Melissa Nicholson</b> · Co-owner, Palmetto Plumbing &amp; Drain</footer></blockquote>
     </div>
   </section>
 
@@ -598,7 +654,7 @@ footer.site small{color:var(--dim)}
       <h2>What you're probably wondering.</h2>
     </div>
     <div class="faq">
-      <details open><summary>Are you an agency?</summary><div><p>No. I'm one specialist who does the work myself: strategy, filming direction, editing, design, ads and reporting. You always talk to the person who built it.</p></div></details>
+      <details><summary>Are you an agency?</summary><div><p>No. I'm one specialist who does the work myself: strategy, filming direction, editing, design, ads and reporting. You always talk to the person who built it.</p></div></details>
       <details><summary>What hours do you work?</summary><div><p>I'm based in Manila and work U.S. business hours, so messages get answered the same day and posts go out on your schedule.</p></div></details>
       <details><summary>Do you only work with home-service companies?</summary><div><p>That's my focus right now: plumbing, drain, pipe lining and other local service brands. I've also done real estate and nonprofit work, so ask if you're in a nearby space.</p></div></details>
       <details><summary>Do you run Google Ads?</summary><div><p>My paid focus is Meta (Facebook and Instagram). For Google, I handle your Google Business Profile and local presence. If Google PPC is your main channel, I'll tell you upfront.</p></div></details>
@@ -701,6 +757,24 @@ footer.site small{color:var(--dim)}
     var body='Name: '+g('nm')+'\nEmail: '+g('ml')+'\nBusiness: '+g('biz')+'\nInterested in: '+g('int')+'\n\n'+g('msg');
     location.href='mailto:cabuenasjlpgz@gmail.com?subject='+encodeURIComponent('Project inquiry'+(g('biz')?' from '+g('biz'):''))+'&body='+encodeURIComponent(body);
     document.getElementById('sent').hidden=false;});
+  // tabs (all panels stay visible if script is off)
+  var tl=document.querySelector('.tabs');
+  if(tl){document.getElementById('how').classList.add('js-tabs');
+    var tbs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+    function pick(id){tbs.forEach(function(t){var on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',String(on));
+      var pn=document.getElementById(t.getAttribute('aria-controls'));if(on)pn.removeAttribute('data-off');else pn.setAttribute('data-off','')})}
+    tbs.forEach(function(t){t.addEventListener('click',function(){pick(t.getAttribute('aria-controls'))})});
+    tl.addEventListener('keydown',function(e){var i=tbs.indexOf(document.activeElement);if(i<0)return;
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tbs[(i+(e.key==='ArrowRight'?1:tbs.length-1))%tbs.length];n.focus();n.click();e.preventDefault()}});
+    var h=location.hash.slice(1);if(['services','packages','process','fit'].indexOf(h)>-1)pick(h);}
+  // gallery: first 8 under "All", button shows the rest
+  var gal=document.getElementById('gallery'),more=document.getElementById('more');
+  if(gal&&more){[].slice.call(gal.querySelectorAll('figure')).forEach(function(f,i){if(i>=8)f.classList.add('extra')});
+    var shown=false;gal.classList.add('clip');
+    more.addEventListener('click',function(){shown=true;gal.classList.remove('clip');more.parentNode.hidden=true});
+    [].slice.call(document.querySelectorAll('.filters button')).forEach(function(b){b.addEventListener('click',function(){
+      var all=b.getAttribute('data-f')==='all';
+      gal.classList.toggle('clip',all&&!shown);more.parentNode.hidden=!all||shown;})});}
   var fb=[].slice.call(document.querySelectorAll('.filters button')),figs=[].slice.call(document.querySelectorAll('#gallery figure'));
   fb.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-f');
     fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
