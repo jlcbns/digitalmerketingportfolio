@@ -758,6 +758,7 @@ footer.site small{color:var(--dim)}
   size(); 
   if(still){ for(let i=0;i<240;i++){t+=1/60;for(const p of parts){p.x+=p.v;if(p.x>JX())p.x=Math.random()*JX()*0.6}} frame(); }
   else raf=requestAnimationFrame(frame);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();if(still)frame()});
   let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();if(still)frame()},150)});
   if('IntersectionObserver' in window && !still){
     new IntersectionObserver(([en])=>{const was=running;running=en.isIntersecting;if(running&&!was){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}}).observe(hero);
