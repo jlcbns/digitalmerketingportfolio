@@ -320,9 +320,6 @@ label{display:grid;gap:6px;font-size:.84rem;font-weight:700;color:var(--muted)}
 input,textarea,select{font:inherit;font-size:.98rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);width:100%}
 textarea{min-height:110px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green-hi)}
-.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
-.mail code{font-family:var(--f-mono);font-size:.92rem;background:rgba(0,0,0,.25);color:#fff;padding:9px 14px;border-radius:999px;user-select:all;word-break:break-all}
-.mail button,.mail a{font:700 .85rem var(--f-body);padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;text-decoration:none}
 .sent{font-size:.9rem;color:var(--green-hi)}
 @media (max-width:860px){.final{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 
@@ -714,11 +711,6 @@ section{padding-block:72px}
           <li><b>Call</b><span>A short call about your service area, offers and goals.</span></li>
           <li><b>Plan</b><span>You get a first-month content and ads plan to say yes or no to.</span></li>
         </ul>
-        <div class="mail">
-          <code id="em">cabuenasjlpgz@gmail.com</code>
-          <button type="button" id="copy">Copy email</button>
-          <a href="https://www.upwork.com/services/product/marketing-a-done-for-you-social-media-content-system-for-your-business-monthly-2091899664501667085" target="_blank" rel="noopener">Upwork ↗</a>
-        </div>
       </div>
       <form id="f" novalidate>
         <div class="row2">
@@ -766,12 +758,6 @@ section{padding-block:72px}
     }
     addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
   }
-  var c=document.getElementById('copy');
-  c.addEventListener('click',function(){
-    var t=document.getElementById('em').textContent;
-    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('em'));var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Press Ctrl/⌘+C';}
-    try{navigator.clipboard.writeText(t).then(function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy email'},1600)},sel)}catch(e){sel()}
-  });
   document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
     var g=function(i){return document.getElementById(i).value.trim()};
     var body='Name: '+g('nm')+'\nEmail: '+g('ml')+'\nBusiness: '+g('biz')+'\nInterested in: '+g('int')+'\n\n'+g('msg');
