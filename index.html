@@ -712,16 +712,20 @@ section{padding-block:72px}
           <li><b>Plan</b><span>You get a first-month content and ads plan to say yes or no to.</span></li>
         </ul>
       </div>
-      <form id="f" novalidate>
+      <form id="f" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4488800c-499d-4d27-aa56-185ece69158e">
+        <input type="hidden" name="subject" value="New portfolio inquiry">
+        <input type="hidden" name="from_name" value="Portfolio website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="row2">
-          <label for="nm">Your name<input id="nm" name="nm" autocomplete="name" placeholder="Jane Smith"></label>
-          <label for="ml">Email<input id="ml" name="ml" type="email" autocomplete="email" placeholder="jane@company.com"></label>
+          <label for="nm">Your name<input id="nm" name="name" required autocomplete="name" placeholder="Jane Smith"></label>
+          <label for="ml">Email<input id="ml" name="email" required type="email" autocomplete="email" placeholder="jane@company.com"></label>
         </div>
-        <label for="biz">Business<input id="biz" name="biz" placeholder="Your company, city"></label>
-        <label for="int">Interested in<select id="int" name="int"><option>Monthly content + ads</option><option>One-time project</option><option>Full-time or contract role</option><option>Something else</option></select></label>
-        <label for="msg">About the project<textarea id="msg" name="msg" placeholder="What do you want more of: calls, bookings, sign-ups?"></textarea></label>
-        <button class="btn" type="submit" style="justify-content:center">Send inquiry <span class="ar">↗</span></button>
-        <p class="sent" id="sent" hidden>Your email app should open with the message ready to send.</p>
+        <label for="biz">Business<input id="biz" name="business" placeholder="Your company, city"></label>
+        <label for="int">Interested in<select id="int" name="interested_in"><option>Monthly content + ads</option><option>One-time project</option><option>Full-time or contract role</option><option>Something else</option></select></label>
+        <label for="msg">About the project<textarea id="msg" name="message" required placeholder="What do you want more of: calls, bookings, sign-ups?"></textarea></label>
+        <button class="btn" type="submit" id="send" style="justify-content:center">Send inquiry <span class="ar">↗</span></button>
+        <p class="sent" id="sent" role="status" hidden></p>
       </form>
     </div>
   </section>
@@ -759,10 +763,15 @@ section{padding-block:72px}
     addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
   }
   document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
-    var g=function(i){return document.getElementById(i).value.trim()};
-    var body='Name: '+g('nm')+'\nEmail: '+g('ml')+'\nBusiness: '+g('biz')+'\nInterested in: '+g('int')+'\n\n'+g('msg');
-    location.href='mailto:cabuenasjlpgz@gmail.com?subject='+encodeURIComponent('Project inquiry'+(g('biz')?' from '+g('biz'):''))+'&body='+encodeURIComponent(body);
-    document.getElementById('sent').hidden=false;});
+    var form=this,btn=document.getElementById('send'),out=document.getElementById('sent'),d={};
+    if(btn.disabled)return;
+    new FormData(form).forEach(function(v,k){d[k]=v});
+    function say(t,bad){out.textContent=t;out.style.color=bad?'var(--red)':'';out.hidden=false;btn.disabled=false;btn.style.opacity=''}
+    btn.disabled=true;btn.style.opacity='.6';out.style.color='';out.textContent='Sending...';out.hidden=false;
+    fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0})})
+      .then(function(){form.reset();say("Thanks! Your inquiry was sent. I'll reply within one business day.")})
+      .catch(function(){say("Your inquiry didn't go through. Please check your connection and try again.",true)});});
   // tabs (all panels stay visible if script is off)
   var tl=document.querySelector('.tabs');
   if(tl){document.getElementById('how').classList.add('js-tabs');
